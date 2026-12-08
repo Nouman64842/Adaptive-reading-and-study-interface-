@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReadEase is an adaptive reading and study interface with dyslexia-friendly and low-vision presets, annotations, quizzes, text-to-speech and progress tracking.">
+  <meta name="color-scheme" content="light dark">
+  <title>ReadEase — Adaptive Reading &amp; Study Interface</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e5c4e'/%3E%3Cpath d='M8 23V10a2 2 0 0 1 2-2h13v14H10a2 2 0 0 0-2 2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Inline SVG icon sprite: decorative, hidden from assistive technology. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v14H6.5A2.5 2.5 0 0 0 4 19.5V5.5A2.5 2.5 0 0 1 6.5 3z"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></symbol>
+      <symbol id="i-glossary" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2V4z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7V4z"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4V4z"/><path d="M14 20v-4h4"/><path d="M8 8h8M8 12h5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V11"/><path d="M12 20V4"/><path d="M18 20v-6"/></symbol>
+      <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.1 2.2c-1 .7-1.5 1.3-1.5 2.6"/><path d="M12 17.2h.01"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2M10 17h10"/><circle cx="8" cy="17" r="2"/><path d="M4 12h16"/><circle cx="12" cy="12" r="0"/></symbol>
+      <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 6v7"/><path d="m5 9 7-1 7 1"/><path d="m8 22 4-6 4 6"/></symbol>
+      <symbol id="i-studio" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+      <symbol id="i-docs" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+      <symbol id="i-tests" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3"/><path d="m6 7 1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="m14 6 4 4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+      <symbol id="i-speech" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 1 1 0 14H7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6.3 6.3 2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ SIGN-IN GATE ============ -->
+  <div class="auth-gate" id="authGate" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authHeading" aria-describedby="authLead">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 24.5V8.5A2.5 2.5 0 0 1 8.5 6H26v18H8.5A2.5 2.5 0 0 0 6 26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 11h10M11 15h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>ReadEase</strong>
+          <span>Adaptive reading desk</span>
+        </span>
+      </div>
+      <h2 id="authHeading">Sign in</h2>
+      <p class="auth-lead" id="authLead">
+        Enter the username and password for your account. This is a browser-only
+        demonstration: credentials are stored in this browser's local storage and
+        are never sent anywhere.
+      </p>
+      <form class="auth-form" id="authForm" novalidate>
+        <div class="auth-field">
+          <label for="authUsername">Username</label>
+          <input class="input" id="authUsername" name="username" type="text" maxlength="40" autocomplete="username" required>
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">Password</label>
+          <input class="input" id="authPassword" name="password" type="password" maxlength="60" autocomplete="current-password" required>
+        </div>
+        <p class="form-error" id="authError" role="alert" hidden></p>
+        <button class="btn btn--primary auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-note" id="authAccountsHint">Accounts in this browser are listed here.</p>
+      <p class="auth-note"><strong>Demo credentials:</strong> <code>admin</code> / <code>admin123</code> (Admin) and <code>user</code> / <code>user123</code> (User). Passwords are stored as plain text in localStorage; this is a teaching prototype, not production security.</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 24.5V8.5A2.5 2.5 0 0 1 8.5 6H26v18H8.5A2.5 2.5 0 0 0 6 26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 11h10M11 15h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>ReadEase</strong>
+          <span>Adaptive reading desk</span>
+        </span>
+      </div>
+
+      <div class="role-box account-box" id="accountBox">
+        <div class="account-head">
+          <span class="account-avatar" id="accountAvatar" data-role="user" aria-hidden="true">?</span>
+          <div class="account-meta">
+            <p class="account-name" id="accountName">Not signed in</p>
+            <p class="account-role" id="accountRole">Sign in to continue</p>
+          </div>
+        </div>
+        <p class="role-hint" id="roleHint">Sign in to open your workspace.</p>
+        <div class="account-actions">
+          <button class="btn btn--quiet btn--sm" id="switchAccountBtn" type="button">Switch</button>
+          <button class="btn btn--quiet btn--sm" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main sections"></nav>
+
+      <div class="sidebar-foot">
+        <div class="storage-meter" id="storageMeter">
+          <div class="storage-meter__head">
+            <span>Local storage</span>
+            <span id="storageValue">—</span>
+          </div>
+          <div class="storage-meter__track"><span id="storageFill"></span></div>
+          <p id="storageHint">Saved in this browser only.</p>
+        </div>
+        <p class="sidebar-note">HCI &amp; Computer Graphics · Project 28</p>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <!-- ============ APP BODY ============ -->
+    <div class="app-body">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="topbar-titles">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Your reading, at a glance</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="role-pill" id="rolePill">Signed out</span>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+            <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <button class="icon-btn" id="helpBtn" type="button" aria-label="Keyboard shortcuts and help" title="Help (?)">
+            <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="mainContent" tabindex="-1">
+        <!-- ============ DASHBOARD ============ -->
+        <section class="view" id="view-dashboard" data-view="dashboard" aria-labelledby="dashHeading">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">Your reading desk</p>
+              <h2 id="dashHeading">Welcome back, <span class="serif-accent" id="dashName">Nouman</span>.</h2>
+              <p class="hero-lead" id="dashSummary">Choose a document and shape the page around the way you read.</p>
+              <div class="hero-actions">
+                <button class="btn btn--primary" id="continueBtn" type="button">
+                  Continue reading
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="btn btn--ghost" href="#/library">Browse library</a>
+              </div>
+              <p class="hero-foot" id="dashContinueMeta">No document opened yet.</p>
+            </div>
+            <div class="hero-progress">
+              <div class="progress-ring" id="dashRing" role="img" aria-label="Overall reading progress: 0 percent">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-value" id="dashRingValue" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <span class="progress-ring__label" id="dashRingText">0%</span>
+              </div>
+              <p class="hero-progress__label">Average progress<br><span id="dashRingCaption">0 of 0 documents started</span></p>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Reading statistics">
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--teal" aria-hidden="true"><svg class="icon"><use href="#i-library"></use></svg></span>
+              <p class="stat-label">Documents</p>
+              <p class="stat-value" id="statDocs">0</p>
+              <p class="stat-note" id="statDocsNote">In your library</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--amber" aria-hidden="true"><svg class="icon"><use href="#i-chart"></use></svg></span>
+              <p class="stat-label">Reading time</p>
+              <p class="stat-value" id="statTime">0m</p>
+              <p class="stat-note">Time recorded in this browser</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <p class="stat-label">Completed</p>
+              <p class="stat-value" id="statCompleted">0</p>
+              <p class="stat-note">Read to 95% or more</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--plum" aria-hidden="true"><svg class="icon"><use href="#i-bookmark"></use></svg></span>
+              <p class="stat-label">Bookmarks</p>
+              <p class="stat-value" id="statBookmarks">0</p>
+              <p class="stat-note">Saved for later</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card chart-card" aria-labelledby="activityHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="activityHeading">Reading activity</h2>
+                  <p class="card-sub" id="activitySub">Minutes read over the last 7 days</p>
+                </div>
+                <button class="btn btn--quiet btn--sm" id="activityTableBtn" type="button" aria-expanded="false" aria-controls="activityTableWrap">Show data table</button>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="activityChart" role="img" aria-label="Bar chart of reading minutes for the last seven days. Use the data table for exact values."></canvas>
+              </div>
+              <p class="chart-summary" id="activitySummary">No reading recorded yet. Open a document to begin.</p>
+              <div class="table-wrap" id="activityTableWrap" hidden>
+                <table class="data-table">
+                  <caption>Reading activity for the last seven days</caption>
+                  <thead><tr><th scope="col">Day</th><th scope="col">Minutes</th></tr></thead>
+                  <tbody id="activityTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card focus-card" aria-labelledby="focusHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="focusHeading">This week</h2>
+                  <p class="card-sub">A gentle snapshot, not a score</p>
+                </div>
+                <span class="chip chip--soft" id="streakChip">0-day streak</span>
+              </div>
+              <ul class="focus-list">
+                <li>
+                  <span class="focus-list__label">Reading goal</span>
+                  <strong id="goalText">20 min / day</strong>
+                </li>
+                <li>
+                  <span class="focus-list__label">Today</span>
+                  <strong id="todayText">0 min</strong>
+                </li>
+                <li>
+                  <span class="focus-list__label">Annotations</span>
+                  <strong id="annotationStat">0</strong>
+                </li>
+                <li>
+                  <span class="focus-list__label">Saved words</span>
+                  <strong id="vocabStat">0</strong>
+                </li>
+              </ul>
+              <a class="text-link" href="#/progress">View full progress <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </section>
+          </div>
+
+          <div class="dash-grid dash-grid--two">
+            <section class="card" aria-labelledby="recentHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="recentHeading">Recently opened</h2>
+                  <p class="card-sub">Pick up where you stopped</p>
+                </div>
+                <a class="text-link" href="#/library">All documents</a>
+              </div>
+              <ul class="doc-mini-list" id="recentList"></ul>
+            </section>
+
+            <section class="card" aria-labelledby="bookmarkHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="bookmarkHeading">Bookmarked</h2>
+                  <p class="card-sub">Your saved reading list</p>
+                </div>
+                <span class="chip chip--soft" id="bookmarkCountChip">0</span>
+              </div>
+              <ul class="doc-mini-list" id="bookmarkList"></ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============ LIBRARY ============ -->
+        <section class="view" id="view-library" data-view="library" aria-labelledby="libraryHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="libraryHeading">Document library</h2>
+              <p id="libraryCount" class="section-sub">Loading documents…</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn--quiet btn--sm" id="restoreSamplesBtn" type="button" hidden>Restore samples</button>
+              <button class="btn btn--primary btn--sm" id="addDocBtn" type="button" hidden>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Add document
+              </button>
+            </div>
+          </div>
+
+          <div class="library-toolbar card">
+            <div class="field field--search">
+              <label class="field-label" for="librarySearch">Search titles and descriptions</label>
+              <div class="input-with-icon">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input class="input" id="librarySearch" type="search" placeholder="e.g. dyslexia, memory, layout" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="libraryCategory">Category</label>
+              <div class="select-wrap">
+                <select class="select" id="libraryCategory"><option value="all">All categories</option></select>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="libraryStatus">Status</label>
+              <div class="select-wrap">
+                <select class="select" id="libraryStatus">
+                  <option value="all">All statuses</option>
+                  <option value="unread">Not started</option>
+                  <option value="reading">In progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="librarySort">Sort by</label>
+              <div class="select-wrap">
+                <select class="select" id="librarySort">
+                  <option value="recent">Recently opened</option>
+                  <option value="title">Title A–Z</option>
+                  <option value="progress">Progress</option>
+                  <option value="time">Reading time</option>
+                </select>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+            <button class="btn btn--quiet btn--sm library-clear" id="clearFiltersBtn" type="button">Clear filters</button>
+          </div>
+
+          <p class="result-note" id="libraryResultNote" aria-live="polite"></p>
+          <div class="doc-grid" id="libraryGrid"></div>
+          <div class="empty-state" id="libraryEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-library"></use></svg></span>
+            <h3>No documents match</h3>
+            <p id="libraryEmptyText">Try a different search, or clear the filters to see the full library.</p>
+            <div class="empty-actions">
+              <button class="btn btn--primary btn--sm" id="emptyClearBtn" type="button">Clear filters</button>
+              <button class="btn btn--quiet btn--sm" id="emptyRestoreBtn" type="button">Restore sample documents</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ READER ============ -->
+        <section class="view view--reader" id="view-reader" data-view="reader" aria-labelledby="readerTitle" hidden>
+          <div class="reader-head">
+            <button class="icon-btn" id="backToLibrary" type="button" aria-label="Back to library" title="Back to library (Alt+L)">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </button>
+            <div class="reader-title-wrap">
+              <p class="reader-eyebrow" id="readerCategory">Document</p>
+              <h2 id="readerTitle">Reading</h2>
+              <p class="reader-meta" id="readerMeta">—</p>
+            </div>
+            <div class="reader-actions">
+              <button class="btn btn--quiet btn--sm" id="bookmarkBtn" type="button" aria-pressed="false">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                <span id="bookmarkBtnText">Bookmark</span>
+              </button>
+              <button class="btn btn--quiet btn--sm" id="speechBtn" type="button" aria-expanded="false" aria-controls="speechPanel">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-speech"></use></svg>
+                Read aloud
+              </button>
+              <button class="btn btn--quiet btn--sm rail-toggle" id="railBtn" type="button" aria-expanded="false" aria-controls="settingsRail">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-settings"></use></svg>
+                Aa
+              </button>
+              <button class="icon-btn" id="focusBtn" type="button" aria-label="Enter focus mode" aria-pressed="false" title="Focus mode (Alt+F)">
+                <svg class="icon" aria-hidden="true"><use href="#i-focus"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reader-progress-row">
+            <div class="progressbar" id="readerProgressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progressbar__fill" id="readerProgressFill"></span>
+            </div>
+            <span class="reader-progress-text" id="readerProgressText">0%</span>
+            <button class="link-btn" id="resetProgressBtn" type="button">Reset position</button>
+          </div>
+
+          <div class="reader-layout">
+            <div class="reader-scroll" id="readerScroll" tabindex="0" role="region" aria-label="Document text. Scroll to read." data-font="serif" data-text="ink" data-bg="white">
+              <div class="reader-sheet">
+                <header class="doc-header">
+                  <p class="eyebrow" id="docHeaderCategory">—</p>
+                  <h1 class="doc-title" id="docHeaderTitle">—</h1>
+                  <p class="doc-desc" id="docHeaderDesc"></p>
+                  <figure class="doc-cover" id="docCover" hidden>
+                    <img id="docCoverImg" src="" alt="">
+                  </figure>
+                  <ul class="doc-meta-list" id="docHeaderMeta"></ul>
+                  <div class="doc-header-actions">
+                    <button class="btn btn--quiet btn--sm" id="docDetailsBtn" type="button">Document details</button>
+                    <button class="btn btn--quiet btn--sm" id="docQuizBtn" type="button">Knowledge check</button>
+                  </div>
+                </header>
+                <div class="reading-hint" id="readingHint">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-spark"></use></svg>
+                  <span>Select a paragraph to highlight it, or press <kbd>Alt</kbd> + <kbd>A</kbd> to annotate from the keyboard.</span>
+                  <button class="link-btn" id="dismissHintBtn" type="button">Dismiss</button>
+                </div>
+                <article class="doc-article" id="docArticle" aria-label="Reading content"></article>
+                <footer class="doc-footer">
+                  <div class="doc-footer__text">
+                    <strong>End of document</strong>
+                    <p>Progress is saved automatically. Your highlights and notes stay attached to the text.</p>
+                  </div>
+                  <div class="doc-footer__actions">
+                    <button class="btn btn--primary btn--sm" id="completeBtn" type="button">Mark as complete</button>
+                    <button class="btn btn--quiet btn--sm" id="topBtn" type="button">Back to top</button>
+                  </div>
+                </footer>
+              </div>
+            </div>
+
+            <!-- Reading settings rail -->
+            <aside class="settings-rail" id="settingsRail" aria-label="Reading settings">
+              <div class="rail-head">
+                <div>
+                  <h2>Reading controls</h2>
+                  <p>Changes apply instantly</p>
+                </div>
+                <button class="icon-btn rail-close" id="railCloseBtn" type="button" aria-label="Close reading controls">
+                  <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+
+              <div class="rail-scroll">
+                <fieldset class="control-group">
+                  <legend>Preset</legend>
+                  <div class="preset-grid" id="presetGrid" role="group" aria-label="Reading presets">
+                    <button class="preset-btn" type="button" data-preset="standard" aria-pressed="false">
+                      <span class="preset-name">Standard</span>
+                      <span class="preset-demo">Aa</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-preset="dyslexia" aria-pressed="false">
+                      <span class="preset-name">Dyslexia-friendly</span>
+                      <span class="preset-demo preset-demo--dyslexia">Aa</span>
+                    </button>
+                    <button class="preset-btn" type="button" data-preset="lowvision" aria-pressed="false">
+                      <span class="preset-name">Low vision</span>
+                      <span class="preset-demo preset-demo--lowvision">Aa</span>
+                    </button>
+                  </div>
+                  <div class="preset-status" id="presetStatus">
+                    <span class="chip chip--soft" id="presetChip">Standard</span>
+                    <span id="presetModified" hidden>Modified</span>
+                  </div>
+                  <div class="preset-actions">
+                    <button class="btn btn--quiet btn--xs" id="savePresetBtn" type="button">Save changes to preset</button>
+                    <button class="btn btn--quiet btn--xs" id="restorePresetBtn" type="button">Restore default</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="control-group">
+                  <legend>Typography</legend>
+                  <div class="control-row">
+                    <span class="control-label">Font size</span>
+                    <div class="stepper">
+                      <button class="stepper-btn" type="button" data-step="fontSize" data-dir="-1" aria-label="Decrease font size">−</button>
+                      <output class="stepper-value" id="outFontSize" aria-live="polite">18 px</output>
+                      <button class="stepper-btn" type="button" data-step="fontSize" data-dir="1" aria-label="Increase font size">+</button>
+                    </div>
+                  </div>
+                  <div class="control-row">
+                    <label class="control-label" for="fontFamily">Font family</label>
+                    <div class="select-wrap select-wrap--compact">
+                      <select class="select select--sm" id="fontFamily">
+                        <option value="serif">Book serif</option>
+                        <option value="sans">Clean sans</option>
+                        <option value="humanist">Humanist sans</option>
+                        <option value="legible">High-legibility sans</option>
+                        <option value="mono">Monospace</option>
+                      </select>
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                    </div>
+                  </div>
+                  <div class="control-row">
+                    <span class="control-label">Line spacing</span>
+                    <div class="stepper">
+                      <button class="stepper-btn" type="button" data-step="lineHeight" data-dir="-1" aria-label="Decrease line spacing">−</button>
+                      <output class="stepper-value" id="outLineHeight" aria-live="polite">1.7</output>
+                      <button class="stepper-btn" type="button" data-step="lineHeight" data-dir="1" aria-label="Increase line spacing">+</button>
+                    </div>
+                  </div>
+                  <div class="control-row">
+                    <span class="control-label">Letter spacing</span>
+                    <div class="stepper">
+                      <button class="stepper-btn" type="button" data-step="letterSpacing" data-dir="-1" aria-label="Decrease letter spacing">−</button>
+                      <output class="stepper-value" id="outLetterSpacing" aria-live="polite">0 em</output>
+                      <button class="stepper-btn" type="button" data-step="letterSpacing" data-dir="1" aria-label="Increase letter spacing">+</button>
+                    </div>
+                  </div>
+                  <div class="control-row">
+                    <span class="control-label">Word spacing</span>
+                    <div class="stepper">
+                      <button class="stepper-btn" type="button" data-step="wordSpacing" data-dir="-1" aria-label="Decrease word spacing">−</button>
+                      <output class="stepper-value" id="outWordSpacing" aria-live="polite">0 em</output>
+                      <button class="stepper-btn" type="button" data-step="wordSpacing" data-dir="1" aria-label="Increase word spacing">+</button>
+                    </div>
+                  </div>
+                  <div class="control-row control-row--stack">
+                    <label class="control-label" for="readWidth">Reading width <span class="control-hint" id="outReadWidth">66 characters</span></label>
+                    <input class="range" type="range" id="readWidth" min="38" max="90" step="2" value="66">
+                  </div>
+                </fieldset>
+
+                <fieldset class="control-group">
+                  <legend>Colour</legend>
+                  <p class="control-label">Text colour</p>
+                  <div class="swatch-row" id="textSwatches" role="group" aria-label="Text colour">
+                    <button class="swatch swatch--text-ink" type="button" data-text="ink" aria-label="Ink text" aria-pressed="true"><span>Aa</span></button>
+                    <button class="swatch swatch--text-slate" type="button" data-text="slate" aria-label="Slate text" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--text-navy" type="button" data-text="navy" aria-label="Navy text" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--text-forest" type="button" data-text="forest" aria-label="Forest text" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--text-plum" type="button" data-text="plum" aria-label="Plum text" aria-pressed="false"><span>Aa</span></button>
+                  </div>
+                  <p class="control-label swatch-label">Background</p>
+                  <div class="swatch-row" id="bgSwatches" role="group" aria-label="Reading background">
+                    <button class="swatch swatch--bg-white" type="button" data-bg="white" aria-label="White background" aria-pressed="true"><span>Aa</span></button>
+                    <button class="swatch swatch--bg-cream" type="button" data-bg="cream" aria-label="Cream background" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--bg-mint" type="button" data-bg="mint" aria-label="Mint background" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--bg-sky" type="button" data-bg="sky" aria-label="Sky background" aria-pressed="false"><span>Aa</span></button>
+                    <button class="swatch swatch--bg-dark" type="button" data-bg="dark" aria-label="Dark background" aria-pressed="false"><span>Aa</span></button>
+                  </div>
+                  <p class="contrast-note" id="readingContrast">
+                    <span class="contrast-dot" aria-hidden="true"></span>
+                    <span id="readingContrastText">Checking contrast…</span>
+                    <button class="link-btn" id="fixContrastBtn" type="button" hidden>Fix contrast</button>
+                  </p>
+                </fieldset>
+
+                <div class="rail-actions">
+                  <button class="btn btn--quiet btn--sm" id="resetReadingBtn" type="button">Reset all reading settings</button>
+                </div>
+
+                <!-- Text to speech -->
+                <section class="speech-panel" id="speechPanel" aria-labelledby="speechHeading" hidden>
+                  <div class="speech-head">
+                    <h3 id="speechHeading">Read aloud</h3>
+                    <span class="chip chip--soft" id="speechStatus">Ready</span>
+                  </div>
+                  <p class="speech-note" id="speechNote">Uses your browser's built-in speech engine.</p>
+                  <div class="speech-controls">
+                    <button class="btn btn--primary btn--sm" id="speechPlay" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>Play</button>
+                    <button class="btn btn--quiet btn--sm" id="speechPause" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pause"></use></svg>Pause</button>
+                    <button class="btn btn--quiet btn--sm" id="speechResume" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>Resume</button>
+                    <button class="btn btn--quiet btn--sm" id="speechStop" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-stop"></use></svg>Stop</button>
+                  </div>
+                  <div class="speech-settings">
+                    <div class="control-row">
+                      <label class="control-label" for="speechRate">Speed</label>
+                      <span class="control-hint" id="speechRateValue">1×</span>
+                    </div>
+                    <input class="range" type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1">
+                    <div class="control-row control-row--stack">
+                      <label class="control-label" for="speechVoice">Voice</label>
+                      <div class="select-wrap select-wrap--compact">
+                        <select class="select select--sm" id="speechVoice"><option value="">Default voice</option></select>
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                      </div>
+                    </div>
+                    <p class="speech-progress" id="speechProgress" aria-live="polite"></p>
+                  </div>
+                </section>
+              </div>
+            </aside>
+            <div class="rail-scrim" id="railScrim" hidden></div>
+          </div>
+        </section>
+
+        <!-- ============ GLOSSARY ============ -->
+        <section class="view" id="view-glossary" data-view="glossary" aria-labelledby="glossaryHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="glossaryHeading">Glossary</h2>
+              <p class="section-sub" id="glossaryCount">Plain-language definitions for difficult words in the library.</p>
+            </div>
+          </div>
+          <div class="glossary-layout">
+            <div class="card">
+              <div class="toolbar-row">
+                <div class="field field--search">
+                  <label class="field-label" for="glossarySearch">Search the glossary</label>
+                  <div class="input-with-icon">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+                    <input class="input" id="glossarySearch" type="search" placeholder="Search a word or definition" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="glossaryCategory">Category</label>
+                  <div class="select-wrap">
+                    <select class="select" id="glossaryCategory"><option value="all">All categories</option></select>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+              </div>
+              <p class="result-note" id="glossaryResultNote" aria-live="polite"></p>
+              <ul class="glossary-list" id="glossaryList"></ul>
+              <div class="empty-state empty-state--compact" id="glossaryEmpty" hidden>
+                <h3>No matching words</h3>
+                <p>Try a shorter search, or choose a different category.</p>
+                <button class="btn btn--primary btn--sm" id="glossaryResetBtn" type="button">Clear filters</button>
+              </div>
+            </div>
+            <aside class="card vocab-card" aria-labelledby="vocabHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="vocabHeading">My vocabulary</h2>
+                  <p class="card-sub">Words you saved while reading</p>
+                </div>
+                <span class="chip chip--soft" id="vocabCountChip">0</span>
+              </div>
+              <ul class="vocab-list" id="vocabList"></ul>
+              <div class="empty-state empty-state--compact" id="vocabEmpty">
+                <p>No saved words yet. Open a document, select a dotted word, and save its definition.</p>
+              </div>
+              <button class="btn btn--quiet btn--sm btn--block" id="clearVocabBtn" type="button">Clear vocabulary</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ NOTES ============ -->
+        <section class="view" id="view-notes" data-view="notes" aria-labelledby="notesHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="notesHeading">Notes &amp; highlights</h2>
+              <p class="section-sub" id="notesCount">Your annotations live beside the original text, never inside it.</p>
+            </div>
+            <div class="section-actions">
+              <a class="btn btn--quiet btn--sm" href="#/export">Export notes</a>
+            </div>
+          </div>
+          <div class="card notes-toolbar">
+            <div class="field field--search">
+              <label class="field-label" for="notesSearch">Search annotations</label>
+              <div class="input-with-icon">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input class="input" id="notesSearch" type="search" placeholder="Search a quote or note" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="notesDocFilter">Document</label>
+              <div class="select-wrap">
+                <select class="select" id="notesDocFilter"><option value="all">All documents</option></select>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="notesColorFilter">Colour</label>
+              <div class="select-wrap">
+                <select class="select" id="notesColorFilter">
+                  <option value="all">All colours</option>
+                  <option value="yellow">Yellow</option>
+                  <option value="green">Green</option>
+                  <option value="blue">Blue</option>
+                  <option value="pink">Pink</option>
+                </select>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+          </div>
+          <p class="result-note" id="notesResultNote" aria-live="polite"></p>
+          <div class="annotation-list" id="annotationList"></div>
+          <div class="empty-state" id="notesEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-note"></use></svg></span>
+            <h3>No annotations yet</h3>
+            <p>Open a document, select a sentence, and choose a highlight colour. Your notes will appear here.</p>
+            <a class="btn btn--primary btn--sm" href="#/library">Choose a document</a>
+          </div>
+        </section>
+
+        <!-- ============ PROGRESS ============ -->
+        <section class="view" id="view-progress" data-view="progress" aria-labelledby="progressHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="progressHeading">Reading progress</h2>
+              <p class="section-sub">Built from the documents you actually opened.</p>
+            </div>
+            <button class="btn btn--quiet btn--sm" id="progressTableBtn" type="button" aria-expanded="false" aria-controls="weeklyTableWrap">Show chart data</button>
+          </div>
+
+          <div class="progress-grid">
+            <section class="card progress-summary" aria-labelledby="overallHeading">
+              <div>
+                <h2 class="card-title" id="overallHeading">Overall completion</h2>
+                <p class="card-sub">Average of started documents</p>
+              </div>
+              <div class="progress-summary__main">
+                <div class="progress-ring progress-ring--lg" id="overallRing" role="img" aria-label="Overall completion: 0 percent">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                    <circle class="ring-value" id="overallRingValue" cx="60" cy="60" r="50"></circle>
+                  </svg>
+                  <span class="progress-ring__label" id="overallRingText">0%</span>
+                </div>
+                <ul class="legend-list">
+                  <li><span class="legend-key legend-key--teal"></span><span>Started</span><strong id="legendStarted">0</strong></li>
+                  <li><span class="legend-key legend-key--amber"></span><span>Completed</span><strong id="legendCompleted">0</strong></li>
+                  <li><span class="legend-key legend-key--dot"></span><span>Total documents</span><strong id="legendTotal">0</strong></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="timeHeading">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="timeHeading">Reading time</h2>
+                  <p class="card-sub">Total time recorded</p>
+                </div>
+              </div>
+              <p class="big-number" id="totalReadingTime">0m</p>
+              <ul class="time-bars" id="timeBars"></ul>
+              <p class="card-sub" id="timeBarsNote">Open a document to start the timer.</p>
+            </section>
+          </div>
+
+          <section class="card chart-card" aria-labelledby="weeklyHeading">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="weeklyHeading">Last seven days</h2>
+                <p class="card-sub">Minutes recorded per day</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap--tall">
+              <canvas id="weeklyChart" role="img" aria-label="Bar chart of reading minutes for the last seven days. A data table is available below."></canvas>
+            </div>
+            <p class="chart-summary" id="weeklySummary">No reading time recorded in this period.</p>
+            <div class="table-wrap" id="weeklyTableWrap" hidden>
+              <table class="data-table">
+                <caption>Reading minutes for the last seven days</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Minutes</th><th scope="col">Documents</th></tr></thead>
+                <tbody id="weeklyTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="progressListHeading">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="progressListHeading">Documents in progress</h2>
+                <p class="card-sub">Continue where you left off, or reset a single document.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table data-table--progress">
+                <caption class="sr-only">Progress of each document you have opened</caption>
+                <thead><tr><th scope="col">Document</th><th scope="col">Progress</th><th scope="col">Time</th><th scope="col">Last opened</th><th scope="col">Actions</th></tr></thead>
+                <tbody id="progressTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state empty-state--compact" id="progressEmpty" hidden>
+              <p>No documents started yet. Your progress appears after you open a document.</p>
+              <a class="btn btn--primary btn--sm" href="#/library">Open the library</a>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="historyHeading">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="historyHeading">Reading history</h2>
+                <p class="card-sub">The last 20 documents you opened</p>
+              </div>
+            </div>
+            <ol class="history-list" id="historyList"></ol>
+          </section>
+        </section>
+
+        <!-- ============ QUIZ ============ -->
+        <section class="view" id="view-quiz" data-view="quiz" aria-labelledby="quizHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="quizHeading">Knowledge check</h2>
+              <p class="section-sub">Short multiple-choice checks with feedback and saved results.</p>
+            </div>
+          </div>
+          <div class="quiz-layout">
+            <aside class="card quiz-side">
+              <div class="field">
+                <label class="field-label" for="quizDocSelect">Choose a document</label>
+                <div class="select-wrap">
+                  <select class="select" id="quizDocSelect"><option value="">Select a document…</option></select>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </div>
+              </div>
+              <div id="quizIntro" class="quiz-intro">
+                <p>Pick a document to see how many questions it has.</p>
+              </div>
+              <button class="btn btn--primary btn--sm btn--block" id="quizStartBtn" type="button" disabled>Start knowledge check</button>
+              <hr class="rule">
+              <h3 class="mini-heading">Saved results</h3>
+              <ul class="result-list" id="quizHistory"></ul>
+              <p class="empty-note" id="quizHistoryEmpty">No quiz results yet.</p>
+            </aside>
+
+            <section class="card quiz-stage" aria-live="polite">
+              <div class="empty-state empty-state--compact" id="quizEmpty">
+                <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-quiz"></use></svg></span>
+                <h3>Ready when you are</h3>
+                <p>Select a document on the left, then start the check. Each question gives immediate feedback.</p>
+              </div>
+
+              <div id="quizQuestionPanel" hidden>
+                <div class="quiz-progress">
+                  <span id="quizProgressText">Question 1 of 4</span>
+                  <span class="chip chip--soft" id="quizScoreChip">0 correct</span>
+                </div>
+                <div class="progressbar progressbar--slim"><span id="quizProgressFill"></span></div>
+                <h3 class="quiz-question" id="quizQuestionText"></h3>
+                <form id="quizForm" novalidate>
+                  <fieldset class="quiz-options" id="quizOptions">
+                    <legend class="sr-only">Answer choices</legend>
+                  </fieldset>
+                  <p class="form-error" id="quizError" role="alert" hidden>Choose an answer before submitting.</p>
+                  <div class="quiz-actions">
+                    <button class="btn btn--primary" id="quizSubmitBtn" type="submit">Submit answer</button>
+                    <button class="btn btn--quiet" id="quizNextBtn" type="button" hidden>Next question</button>
+                  </div>
+                </form>
+                <div class="quiz-feedback" id="quizFeedback" tabindex="-1" hidden>
+                  <h4 id="quizFeedbackTitle">Correct</h4>
+                  <p id="quizFeedbackText"></p>
+                  <p class="quiz-correct-answer" id="quizCorrectAnswer"></p>
+                </div>
+              </div>
+
+              <div id="quizResultsPanel" hidden>
+                <p class="eyebrow">Knowledge check complete</p>
+                <div class="quiz-result-head">
+                  <div class="progress-ring progress-ring--sm" id="quizScoreRing" role="img" aria-label="Quiz score">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                      <circle class="ring-value" id="quizScoreRingValue" cx="60" cy="60" r="50"></circle>
+                    </svg>
+                    <span class="progress-ring__label" id="quizScoreRingText">0%</span>
+                  </div>
+                  <div>
+                    <h3 id="quizResultTitle">Nice work</h3>
+                    <p id="quizResultSummary" class="section-sub"></p>
+                    <p class="saved-note" id="quizSavedNote">Result saved automatically.</p>
+                  </div>
+                </div>
+                <ul class="quiz-review" id="quizReviewList"></ul>
+                <div class="quiz-actions">
+                  <button class="btn btn--primary" id="quizRetryBtn" type="button">Retry quiz</button>
+                  <a class="btn btn--quiet" href="#/library">Back to library</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============ EXPORT ============ -->
+        <section class="view" id="view-export" data-view="export" aria-labelledby="exportHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="exportHeading">Export centre</h2>
+              <p class="section-sub">Take your notes and progress with you. Files are created in your browser.</p>
+            </div>
+          </div>
+          <p class="notice notice--info" id="exportNotice">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>Exports include only data stored in this browser. Nothing is uploaded anywhere.</span>
+          </p>
+          <div class="export-grid">
+            <article class="card export-card">
+              <span class="export-icon" aria-hidden="true"><svg class="icon"><use href="#i-note"></use></svg></span>
+              <h3>Notes as TXT</h3>
+              <p>Every written note with its quoted passage and document title.</p>
+              <p class="export-size" id="exportNotesSize">0 notes</p>
+              <button class="btn btn--primary btn--sm btn--block" type="button" data-export="notes">Download notes.txt</button>
+            </article>
+            <article class="card export-card">
+              <span class="export-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <h3>Highlights as TXT</h3>
+              <p>All highlighted passages grouped by document, with colour labels.</p>
+              <p class="export-size" id="exportHighlightsSize">0 highlights</p>
+              <button class="btn btn--primary btn--sm btn--block" type="button" data-export="highlights">Download highlights.txt</button>
+            </article>
+            <article class="card export-card">
+              <span class="export-icon" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <h3>Annotations as JSON</h3>
+              <p>Structured annotations for backup or further analysis.</p>
+              <p class="export-size" id="exportAnnotationsSize">0 records</p>
+              <button class="btn btn--primary btn--sm btn--block" type="button" data-export="annotations">Download annotations.json</button>
+            </article>
+            <article class="card export-card">
+              <span class="export-icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"></use></svg></span>
+              <h3>Progress as JSON</h3>
+              <p>Reading positions, time, quiz results and daily activity.</p>
+              <p class="export-size" id="exportProgressSize">0 documents</p>
+              <button class="btn btn--primary btn--sm btn--block" type="button" data-export="progress">Download progress.json</button>
+            </article>
+            <article class="card export-card">
+              <span class="export-icon" aria-hidden="true"><svg class="icon"><use href="#i-undo"></use></svg></span>
+              <h3>Full backup</h3>
+              <p>Everything ReadEase stores, including preferences and custom content.</p>
+              <p class="export-size">Portable JSON</p>
+              <button class="btn btn--quiet btn--sm btn--block" type="button" data-export="backup">Download backup.json</button>
+            </article>
+          </div>
+          <p class="form-status" id="exportStatus" role="status" aria-live="polite"></p>
+
+          <section class="card export-help">
+            <h3>If a download does not start</h3>
+            <p>Some browsers block downloads started by local files. Use the backup card, or open the browser console to copy the JSON. Your data is never removed when an export fails.</p>
+          </section>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="view" id="view-settings" data-view="settings" aria-labelledby="settingsHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="settingsHeading">Settings</h2>
+              <p class="section-sub">Preferences for the interface, reading and stored data.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="card" aria-labelledby="appearanceHeading">
+              <h3 class="card-title" id="appearanceHeading">Appearance</h3>
+              <p class="card-sub">The interface theme is separate from the page you read.</p>
+              <fieldset class="theme-choices">
+                <legend class="field-label">Interface theme</legend>
+                <label class="theme-choice">
+                  <input type="radio" name="appTheme" value="light" checked>
+                  <span class="theme-preview theme-preview--light" aria-hidden="true"></span>
+                  <span>Light</span>
+                </label>
+                <label class="theme-choice">
+                  <input type="radio" name="appTheme" value="dim">
+                  <span class="theme-preview theme-preview--dim" aria-hidden="true"></span>
+                  <span>Dim</span>
+                </label>
+                <label class="theme-choice">
+                  <input type="radio" name="appTheme" value="contrast">
+                  <span class="theme-preview theme-preview--contrast" aria-hidden="true"></span>
+                  <span>High contrast</span>
+                </label>
+              </fieldset>
+              <label class="check-row">
+                <input type="checkbox" id="reducedMotionToggle">
+                <span>
+                  <strong>Reduce motion</strong>
+                  <span class="check-hint">Turn off page transitions and smooth scrolling.</span>
+                </span>
+              </label>
+              <div class="field">
+                <label class="field-label" for="defaultPresetSelect">Default reading preset</label>
+                <div class="select-wrap">
+                  <select class="select" id="defaultPresetSelect">
+                    <option value="standard">Standard</option>
+                    <option value="dyslexia">Dyslexia-friendly</option>
+                    <option value="lowvision">Low vision</option>
+                  </select>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </div>
+                <p class="field-hint">Used when you open a document for the first time.</p>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="dataHeading">
+              <h3 class="card-title" id="dataHeading">Data &amp; storage</h3>
+              <p class="card-sub">Everything is stored locally with a versioned key.</p>
+              <dl class="detail-list">
+                <div><dt>Storage status</dt><dd id="settingsStorage">Checking…</dd></div>
+                <div><dt>Data version</dt><dd id="settingsVersion">—</dd></div>
+                <div><dt>Documents</dt><dd id="settingsDocCount">0</dd></div>
+                <div><dt>Annotations</dt><dd id="settingsAnnotationCount">0</dd></div>
+              </dl>
+              <div class="stack-actions">
+                <button class="btn btn--quiet btn--sm" id="backupBtn" type="button">Download full backup</button>
+                <button class="btn btn--quiet btn--sm" id="restoreDataBtn" type="button">Restore backup file</button>
+                <input class="sr-only" type="file" id="restoreFileInput" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+                <button class="btn btn--quiet btn--sm" id="resetPrefsBtn" type="button">Reset preferences</button>
+                <button class="btn btn--danger btn--sm" id="clearDataBtn" type="button">Clear all application data</button>
+              </div>
+              <p class="field-hint">Clearing data creates a backup in the browser first, then asks you to confirm. Existing data is never silently deleted.</p>
+            </section>
+
+            <section class="card" aria-labelledby="shortcutHeading">
+              <h3 class="card-title" id="shortcutHeading">Keyboard shortcuts</h3>
+              <table class="data-table data-table--compact">
+                <caption class="sr-only">Keyboard shortcuts</caption>
+                <tbody>
+                  <tr><th scope="row"><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>9</kbd></th><td>Jump to a visible section</td></tr>
+                  <tr><th scope="row"><kbd>Alt</kbd> + <kbd>L</kbd></th><td>Open the library</td></tr>
+                  <tr><th scope="row"><kbd>Alt</kbd> + <kbd>F</kbd></th><td>Focus mode (reader)</td></tr>
+                  <tr><th scope="row"><kbd>Alt</kbd> + <kbd>A</kbd></th><td>Annotate the selected text</td></tr>
+                  <tr><th scope="row"><kbd>Alt</kbd> + <kbd>R</kbd></th><td>Read aloud / pause</td></tr>
+                  <tr><th scope="row"><kbd>?</kbd></th><td>Open help</td></tr>
+                  <tr><th scope="row"><kbd>Esc</kbd></th><td>Close overlays and focus mode</td></tr>
+                </tbody>
+              </table>
+              <button class="btn btn--quiet btn--sm" id="openHelpBtn" type="button">Open help panel</button>
+            </section>
+
+            <section class="card" aria-labelledby="aboutHeading">
+              <h3 class="card-title" id="aboutHeading">About ReadEase</h3>
+              <p class="card-sub">Adaptive Reading &amp; Study Interface</p>
+              <dl class="detail-list">
+                <div><dt>Version</dt><dd id="aboutVersion">1.0.0</dd></div>
+                <div><dt>Project</dt><dd>28 · HCI &amp; Computer Graphics</dd></div>
+                <div><dt>Student</dt><dd>Nouman Ahmed · 64842</dd></div>
+                <div><dt>Stack</dt><dd>HTML5 · CSS3 · Vanilla JavaScript</dd></div>
+              </dl>
+              <p class="field-hint">ReadEase offers reading options for comfort and preference. It does not diagnose, treat or cure any condition.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============ ACCESSIBILITY REVIEWER ============ -->
+        <section class="view" id="view-accessibility" data-view="accessibility" aria-labelledby="accessHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="accessHeading">Accessibility review</h2>
+              <p class="section-sub">Tools for checking contrast, presets, keyboard access and readability.</p>
+            </div>
+            <span class="chip chip--amber">Admin only</span>
+          </div>
+          <p class="notice notice--warn">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span>This workspace supports an internal review. Completing the checklist is not a formal WCAG certification.</span>
+          </p>
+
+          <div class="reviewer-grid">
+            <section class="card" aria-labelledby="contrastHeading">
+              <h3 class="card-title" id="contrastHeading">Contrast checker</h3>
+              <p class="card-sub">WCAG 2.2 contrast ratios for normal text (AA 4.5:1, AAA 7:1).</p>
+              <div class="contrast-inputs">
+                <div class="field">
+                  <label class="field-label" for="contrastText">Text colour</label>
+                  <input class="color-input" type="color" id="contrastText" value="#1b1a17">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="contrastBg">Background colour</label>
+                  <input class="color-input" type="color" id="contrastBg" value="#ffffff">
+                </div>
+              </div>
+              <div class="contrast-preview" id="contrastPreview" aria-hidden="true">
+                <span class="contrast-preview__large">Large text sample</span>
+                <span class="contrast-preview__small">Normal text sample for body copy.</span>
+              </div>
+              <p class="contrast-result"><strong id="contrastRatio">21.0:1</strong></p>
+              <ul class="badge-list">
+                <li><span class="status-badge" id="contrastAA">AA</span> Normal text</li>
+                <li><span class="status-badge" id="contrastAAA">AAA</span> Enhanced</li>
+                <li><span class="status-badge" id="contrastLarge">AA</span> Large text (3:1)</li>
+              </ul>
+            </section>
+
+            <section class="card" aria-labelledby="presetReviewHeading">
+              <h3 class="card-title" id="presetReviewHeading">Preset comparison</h3>
+              <p class="card-sub">Defaults and current customisations, side by side.</p>
+              <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                  <caption class="sr-only">Reading preset comparison</caption>
+                  <thead><tr><th scope="col">Setting</th><th scope="col">Standard</th><th scope="col">Dyslexia</th><th scope="col">Low vision</th></tr></thead>
+                  <tbody id="presetCompareBody"></tbody>
+                </table>
+              </div>
+              <p class="field-hint">Ratios are calculated from the preset's own text and background colours.</p>
+            </section>
+
+            <section class="card" aria-labelledby="inspectHeading">
+              <h3 class="card-title" id="inspectHeading">Inspect live settings</h3>
+              <p class="card-sub">The reader's current typography, as applied right now.</p>
+              <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                  <caption class="sr-only">Current reading settings</caption>
+                  <tbody id="inspectSettingsBody"></tbody>
+                </table>
+              </div>
+              <button class="btn btn--quiet btn--sm" id="inspectOpenReader" type="button">Open the reader</button>
+            </section>
+
+            <section class="card" aria-labelledby="checklistHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="checklistHeading">Keyboard &amp; readability checklist</h3>
+                  <p class="card-sub" id="checklistProgress">0 of 8 checks recorded</p>
+                </div>
+                <button class="btn btn--quiet btn--xs" id="resetChecklistBtn" type="button">Reset</button>
+              </div>
+              <ul class="checklist" id="a11yChecklist"></ul>
+              <p class="field-hint">Checks are saved locally with a timestamp. They are manual review notes, not automated test results.</p>
+            </section>
+          </div>
+
+          <section class="card focus-test" aria-labelledby="focusTestHeading">
+            <h3 class="card-title" id="focusTestHeading">Focus visibility test</h3>
+            <p class="card-sub">Use <kbd>Tab</kbd> to move through these controls. Every control should show a clear 3px focus ring.</p>
+            <div class="focus-test__row">
+              <button class="btn btn--primary btn--sm" type="button">Sample button</button>
+              <a class="btn btn--quiet btn--sm" href="#/accessibility">Sample link</a>
+              <label class="field field--inline">
+                <span class="field-label">Sample input</span>
+                <input class="input" type="text" placeholder="Type here">
+              </label>
+              <label class="check-row check-row--inline">
+                <input type="checkbox">
+                <span>Sample checkbox</span>
+              </label>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============ INSTRUCTOR STUDIO ============ -->
+        <section class="view" id="view-studio" data-view="studio" aria-labelledby="studioHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="studioHeading">Content studio</h2>
+              <p class="section-sub">Manage documents, glossary entries and quiz questions.</p>
+            </div>
+            <span class="chip chip--amber">Admin only</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Content studio sections">
+            <button class="tab" id="tab-content" role="tab" aria-selected="true" aria-controls="studioContent" data-studio-tab="content">Documents</button>
+            <button class="tab" id="tab-glossary" role="tab" aria-selected="false" aria-controls="studioGlossary" data-studio-tab="glossary" tabindex="-1">Glossary</button>
+            <button class="tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="studioQuiz" data-studio-tab="quiz" tabindex="-1">Quiz bank</button>
+          </div>
+
+          <div class="studio-panel" id="studioContent" role="tabpanel" aria-labelledby="tab-content" tabindex="0">
+            <section class="card" aria-labelledby="newDocHeading">
+              <h3 class="card-title" id="newDocHeading">Add or edit a document</h3>
+              <p class="card-sub">Use <code>## Heading</code> for a section heading, blank lines for paragraphs, and <code>- item</code> for a list.</p>
+              <form id="docForm" novalidate>
+                <input type="hidden" id="docEditId" value="">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="docTitle">Title</label>
+                    <input class="input" id="docTitle" type="text" maxlength="120" required>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="docCategory">Category</label>
+                    <input class="input" id="docCategory" type="text" maxlength="40" list="categoryOptions" required>
+                    <datalist id="categoryOptions"></datalist>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="docDescription">Short description</label>
+                  <input class="input" id="docDescription" type="text" maxlength="220" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="docBody">Document text</label>
+                  <textarea class="textarea textarea--body" id="docBody" rows="10" required placeholder="## First heading&#10;&#10;Write a paragraph here.&#10;&#10;- First list item&#10;- Second list item"></textarea>
+                  <p class="field-hint">Minimum 40 characters. Invalid content is rejected with an explanation.</p>
+                </div>
+                <p class="form-error" id="docFormError" role="alert" hidden></p>
+                <div class="dialog-actions">
+                  <button class="btn btn--quiet" type="button" id="docFormCancel">Clear form</button>
+                  <button class="btn btn--primary" type="submit" id="docFormSubmit">Add document</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="manageDocsHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="manageDocsHeading">All documents</h3>
+                  <p class="card-sub" id="studioDocCount">0 documents</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                  <caption class="sr-only">Documents available for editing</caption>
+                  <thead><tr><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col">Words</th><th scope="col">Actions</th></tr></thead>
+                  <tbody id="studioDocList"></tbody>
+                </table>
+              </div>
+              <p class="field-hint">Sample documents can be restored from Settings or the Library after deletion.</p>
+            </section>
+          </div>
+
+          <div class="studio-panel" id="studioGlossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="0" hidden>
+            <section class="card" aria-labelledby="glossaryFormHeading">
+              <h3 class="card-title" id="glossaryFormHeading">Add a glossary entry</h3>
+              <form id="glossaryForm" novalidate>
+                <input type="hidden" id="glossaryEditId" value="">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="glossaryTerm">Term</label>
+                    <input class="input" id="glossaryTerm" type="text" maxlength="60" required>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="glossaryCatInput">Category</label>
+                    <input class="input" id="glossaryCatInput" type="text" maxlength="40" list="glossaryCategoryOptions" required>
+                    <datalist id="glossaryCategoryOptions"></datalist>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="glossaryDefinition">Definition</label>
+                  <textarea class="textarea" id="glossaryDefinition" rows="3" maxlength="400" required></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="glossaryExample">Example <span class="field-hint">(optional)</span></label>
+                  <input class="input" id="glossaryExample" type="text" maxlength="200">
+                </div>
+                <p class="form-error" id="glossaryFormError" role="alert" hidden></p>
+                <div class="dialog-actions">
+                  <button class="btn btn--quiet" type="button" id="glossaryFormCancel">Clear form</button>
+                  <button class="btn btn--primary" type="submit" id="glossaryFormSubmit">Add entry</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="manageGlossaryHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="manageGlossaryHeading">Glossary entries</h3>
+                  <p class="card-sub" id="studioGlossaryCount">0 entries</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                  <caption class="sr-only">Glossary entries</caption>
+                  <thead><tr><th scope="col">Term</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col">Actions</th></tr></thead>
+                  <tbody id="studioGlossaryList"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="studio-panel" id="studioQuiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
+            <section class="card" aria-labelledby="questionFormHeading">
+              <h3 class="card-title" id="questionFormHeading">Add a quiz question</h3>
+              <form id="questionForm" novalidate>
+                <div class="field">
+                  <label class="field-label" for="questionDoc">Document</label>
+                  <div class="select-wrap">
+                    <select class="select" id="questionDoc" required></select>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="questionText">Question</label>
+                  <input class="input" id="questionText" type="text" maxlength="220" required>
+                </div>
+                <div class="option-grid">
+                  <div class="field"><label class="field-label" for="questionOptionA">Option A</label><input class="input" id="questionOptionA" type="text" maxlength="140" required></div>
+                  <div class="field"><label class="field-label" for="questionOptionB">Option B</label><input class="input" id="questionOptionB" type="text" maxlength="140" required></div>
+                  <div class="field"><label class="field-label" for="questionOptionC">Option C</label><input class="input" id="questionOptionC" type="text" maxlength="140" required></div>
+                  <div class="field"><label class="field-label" for="questionOptionD">Option D</label><input class="input" id="questionOptionD" type="text" maxlength="140" required></div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="questionAnswer">Correct option</label>
+                    <div class="select-wrap">
+                      <select class="select" id="questionAnswer">
+                        <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+                      </select>
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="questionExplanation">Explanation <span class="field-hint">(optional)</span></label>
+                    <input class="input" id="questionExplanation" type="text" maxlength="240">
+                  </div>
+                </div>
+                <p class="form-error" id="questionFormError" role="alert" hidden></p>
+                <div class="dialog-actions">
+                  <button class="btn btn--quiet" type="reset" id="questionFormReset">Clear form</button>
+                  <button class="btn btn--primary" type="submit">Add question</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="manageQuestionsHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="manageQuestionsHeading">Question bank</h3>
+                  <p class="card-sub" id="studioQuestionCount">0 questions</p>
+                </div>
+                <div class="field field--inline">
+                  <label class="field-label" for="studioQuestionDoc">Filter by document</label>
+                  <div class="select-wrap select-wrap--compact">
+                    <select class="select select--sm" id="studioQuestionDoc"></select>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                  <caption class="sr-only">Quiz questions</caption>
+                  <thead><tr><th scope="col">Question</th><th scope="col">Correct answer</th><th scope="col">Actions</th></tr></thead>
+                  <tbody id="studioQuestionList"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============ PROJECT DOCS ============ -->
+        <section class="view" id="view-docs" data-view="docs" aria-labelledby="docsHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="docsHeading">Project documentation</h2>
+              <p class="section-sub">Requirements, design decisions, data model and the viva guide.</p>
+            </div>
+            <button class="btn btn--quiet btn--sm" id="printDocsBtn" type="button">Print / save as PDF</button>
+          </div>
+
+          <div class="docs-layout">
+            <nav class="docs-toc card" aria-label="Documentation contents">
+              <h3>On this page</h3>
+              <ol>
+                <li><a href="#doc-overview">1. Overview</a></li>
+                <li><a href="#doc-requirements">2. Requirements</a></li>
+                <li><a href="#doc-personas">3. Personas</a></li>
+                <li><a href="#doc-scenarios">4. Scenarios</a></li>
+                <li><a href="#doc-sitemap">5. Sitemap, journey &amp; wireframes</a></li>
+                <li><a href="#doc-architecture">6. Architecture</a></li>
+                <li><a href="#doc-data">7. Data dictionary</a></li>
+                <li><a href="#doc-decisions">8. Design decisions</a></li>
+                <li><a href="#doc-hurdles">9. Hurdle log</a></li>
+                <li><a href="#doc-tests">10. Test plan</a></li>
+                <li><a href="#doc-trace">11. Requirements traceability</a></li>
+                <li><a href="#doc-a11y">12. Accessibility audit</a></li>
+                <li><a href="#doc-usability">13. Usability evaluation</a></li>
+                <li><a href="#doc-viva">14. Viva guide</a></li>
+                <li><a href="#doc-shortcuts">15. Keyboard shortcuts</a></li>
+              </ol>
+            </nav>
+
+            <div class="docs-body">
+              <section id="doc-overview" class="doc-section">
+                <h2>1. Overview</h2>
+                <p>ReadEase is a single-page adaptive reading environment for learners who read with different visual and cognitive needs. It combines a document library, a typography engine, three reading presets, glossary support, annotations, text-to-speech, quizzes, progress tracking and data export.</p>
+                <p><strong>Design goal:</strong> make the reading surface recede so the text can lead. The interface uses a warm paper palette, restrained motion, a strong type hierarchy and a persistent, predictable navigation model.</p>
+                <h3>Accounts and roles</h3>
+                <ul>
+                  <li><strong>Admin</strong> — signs in with a username and password, then manages accounts, content and the accessibility review.</li>
+                  <li><strong>User</strong> — signs in with a username and password, then reads, customises, annotates, quizzes and exports.</li>
+                </ul>
+                <p>On first load a <strong>sign-in gate</strong> asks for a username and password. Two accounts are seeded: <code>admin</code> / <code>admin123</code> (Admin) and <code>user</code> / <code>user123</code> (User). Switching account or logging out returns to the sign-in form. A session is stored with the rest of the snapshot, so a signed-in account survives a page refresh. Signing in as the admin opens the Admin overview and the Users view.</p>
+                <p class="callout"><strong>Honesty note:</strong> this is a front-end authentication <em>simulation</em>, not real security. Passwords are stored in plain text in this browser's local storage; there is no server and no cryptography, so permissions are a usability and demonstration device rather than a security boundary. The accessibility workspace supports an internal review; it is not a WCAG certification. Usability testing materials are prepared but participant results are not included because no sessions have been run for this submission.</p>
+              </section>
+
+              <section id="doc-requirements" class="doc-section">
+                <h2>2. Requirements</h2>
+                <h3>Functional requirements</h3>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Requirement</th><th>Module</th></tr></thead><tbody>
+                  <tr><td>FR-01</td><td>Library search, category/status filters and sorting.</td><td>Library</td></tr>
+                  <tr><td>FR-02</td><td>Add, edit and delete documents with validation and undo.</td><td>Studio</td></tr>
+                  <tr><td>FR-03</td><td>Adjust font size, family, line/letter/word spacing and measure.</td><td>Reading engine</td></tr>
+                  <tr><td>FR-04</td><td>Apply and customise three reading presets; restore defaults.</td><td>Presets</td></tr>
+                  <tr><td>FR-05</td><td>Highlight text, add/edit/delete notes and list annotations.</td><td>Annotations</td></tr>
+                  <tr><td>FR-06</td><td>Glossary lookup, search and saved vocabulary.</td><td>Glossary</td></tr>
+                  <tr><td>FR-07</td><td>Automatic progress, resume position, completion tracking.</td><td>Progress</td></tr>
+                  <tr><td>FR-08</td><td>Read aloud with pause, resume, stop, rate and voice.</td><td>Speech</td></tr>
+                  <tr><td>FR-09</td><td>Quiz with feedback, score, retry and saved results.</td><td>Quiz</td></tr>
+                  <tr><td>FR-10</td><td>Export notes, highlights, annotations, progress and full backup.</td><td>Export</td></tr>
+                  <tr><td>FR-11</td><td>Persist preferences and study data across refresh.</td><td>Storage</td></tr>
+                  <tr><td>FR-12</td><td>Username and password sign-in, role-specific navigation and a capability matrix for permissions.</td><td>Auth / Roles</td></tr>
+                  <tr><td>FR-13</td><td>Admin overview with real counts, account management and an audit log.</td><td>Admin</td></tr>
+                </tbody></table></div>
+                <h3>Non-functional requirements</h3>
+                <ul>
+                  <li>Runs offline from <code>index.html</code> with no build step or backend.</li>
+                  <li>WCAG 2.2 AA target: contrast, focus, labels, semantics, reduced motion, keyboard path.</li>
+                  <li>Responsive at 360 px, 768 px and 1280 px without horizontal page scrolling.</li>
+                  <li>Predictable feedback for every action; recoverable destructive actions.</li>
+                  <li>Data validation with versioning, backup and safe JSON parsing.</li>
+                  <li>Charts expose text/table alternatives.</li>
+                </ul>
+              </section>
+
+              <section id="doc-personas" class="doc-section">
+                <h2>3. Four user personas</h2>
+                <div class="persona-grid">
+                  <article><h3>Hira, 20 — learner</h3><p>Reads long PDFs late at night on a laptop. Loses her place often and wants less visual noise, larger text and a quick way back to the last paragraph.</p><p class="persona-goal"><strong>Goal:</strong> finish assigned readings without eye strain.</p></article>
+                  <article><h3>Bilal, 23 — dyslexic reader</h3><p>Finds dense serif text tiring. Prefers generous spacing, short line lengths and a cream background. Uses the keyboard more than the mouse.</p><p class="persona-goal"><strong>Goal:</strong> read for 30 minutes with fewer breaks.</p></article>
+                  <article><h3>Mrs. Fatima, 57 — low vision</h3><p>Needs large, high-contrast text and clearly visible controls. Zooms the browser and dislikes thin grey labels.</p><p class="persona-goal"><strong>Goal:</strong> read and navigate without zooming into hidden controls.</p></article>
+                  <article><h3>Mr. Danish, 34 — admin</h3><p>Prepares reading packs and checks that questions match the text. Needs fast content edits without a CMS.</p><p class="persona-goal"><strong>Goal:</strong> publish a reading and five questions in ten minutes.</p></article>
+                </div>
+                <p class="field-hint">These personas are design assumptions for the assignment, not findings from interviews. No participant data is claimed.</p>
+              </section>
+
+              <section id="doc-scenarios" class="doc-section">
+                <h2>4. Seven user scenarios</h2>
+                <ol class="docs-list">
+                  <li><strong>Find and open:</strong> Hira searches "memory", filters to Cognitive Science, opens a document and continues from her saved position.</li>
+                  <li><strong>Adapt the page:</strong> Bilal switches to the dyslexia-friendly preset, increases line spacing, shortens the measure and saves the change to the preset.</li>
+                  <li><strong>Annotate:</strong> Hira selects a sentence, highlights it yellow, adds a note, then finds it later in Notes &amp; highlights.</li>
+                  <li><strong>Check understanding:</strong> After reading, she completes the knowledge check, reads the explanation for a wrong answer and retries.</li>
+                  <li><strong>Manage content:</strong> The admin adds a new reading with headings and a list, then adds a quiz question and a glossary term.</li>
+                  <li><strong>Review accessibility:</strong> The admin compares preset contrast ratios, tabs through the reading surface, and records checklist evidence.</li>
+                  <li><strong>Administer the workspace:</strong> Nouman signs in as the admin, reviews the overview counts, adds an account, deactivates a dormant one and checks the audit log.</li>
+                </ol>
+              </section>
+
+              <section id="doc-sitemap" class="doc-section">
+                <h2>5. Sitemap, journey and wireframes</h2>
+                <pre class="sitemap">Sign-in gate (username + password)
+├── Dashboard
+├── Library ──► Reader ──► Notes
+│                 ├── Knowledge check
+│                 ├── Read aloud
+│                 └── Document details
+├── Glossary
+├── Notes &amp; highlights
+├── Progress
+├── Knowledge check
+├── Export centre
+├── Admin overview        (admin)
+├── Users                 (admin)
+├── Settings
+├── Accessibility review  (admin)
+├── Content studio        (admin)
+├── Project documentation
+└── Test lab</pre>
+                <h3>Primary journey</h3>
+                <p>Dashboard → Library → open document → adjust preset → read → highlight → add note → complete quiz → Progress → Export. Each step keeps the document reachable via the back button and the reader's saved position.</p>
+                <h3>Low-fidelity wireframes</h3>
+                <p>The three text wireframes below describe the reading surface at desktop, tablet and phone widths. They are drawn with the same landmarks the real markup uses: <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>.</p>
+                <div class="wireframe-grid">
+                  <figure class="wireframe">
+                    <figcaption>Desktop — reader with settings rail</figcaption>
+                    <pre class="sitemap">┌──────────┬────────────────────────────┬───────────┐
+│ header   │ document title · progress   │           │
+├──────────┼────────────────────────────┼───────────┤
+│          │ H2 heading                  │  preset   │
+│ sidebar  │ paragraph …  paragraph …    │  rail     │
+│  nav     │ H2 heading                  │  size     │
+│          │ [highlighted text]          │  spacing  │
+│          │ table with caption          │  theme    │
+│          │ figure + alt-text image     │  read     │
+│          │                             │  aloud    │
+├──────────┴────────────────────────────┴───────────┤
+│ reader footer: mark complete · next document       │
+└────────────────────────────────────────────────────┘</pre>
+                  </figure>
+                  <figure class="wireframe">
+                    <figcaption>Tablet — rail collapses to a top bar</figcaption>
+                    <pre class="sitemap">┌────────────────────────────────────────────────────┐
+│ ☰  ReadEase         account ▾    theme  ?        │
+├────────────────────────────────────────────────────┤
+│ document title · progress bar                      │
+│ [ preset chips: Standard · Dyslexia · Low vision ]  │
+├────────────────────────────────────────────────────┤
+│ H2 heading                                         │
+│ paragraph …  paragraph …  paragraph …               │
+│ table with caption (scrolls inside its frame)      │
+│ figure + alt-text image                            │
+└────────────────────────────────────────────────────┘</pre>
+                  </figure>
+                  <figure class="wireframe">
+                    <figcaption>Phone — single column, stacked</figcaption>
+                    <pre class="sitemap">┌────────────────────┐
+│ ☰  ReadEase   ?    │
+├────────────────────┤
+│ title · progress   │
+│ [presets ▾]        │
+│ H2 heading         │
+│ paragraph …        │
+│ paragraph …        │
+│ H3 heading         │
+│ quote block        │
+│ table (scroll)     │
+│ [mark complete]    │
+├────────────────────┤
+│ bottom nav (tap)   │
+└────────────────────┘</pre>
+                  </figure>
+                </div>
+                <p class="field-hint">Wireframes are text-based so they stay readable in source, print and screen readers. The implemented layout uses the same regions; there is no separate graphics tool file.</p>
+              </section>
+
+              <section id="doc-architecture" class="doc-section">
+                <h2>6. System architecture</h2>
+                <p>One page, one stylesheet and one script. <code>script.js</code> is an IIFE containing small modules that share a single in-memory state and a storage adapter.</p>
+                <pre class="sitemap">index.html (semantic shell + views)
+   │
+style.css (tokens → layout → components → responsive → a11y)
+   │
+script.js
+   ├── Utils / Validation
+   ├── Storage Manager  ⇄ localStorage (versioned key + backup + legacy migration)
+   ├── State (data, current document, quiz session, selection)
+   ├── Preferences + Reading Engine (presets, typography)
+   ├── Auth (username/password, session, capability matrix)
+   ├── Library / Glossary / Annotations
+   ├── Progress / Charts
+   ├── Quiz / Speech / Export
+   ├── Navigation + Roles (route visibility)
+   ├── Studio + Accessibility review views
+   ├── Admin (overview, accounts, passwords, audit log)
+   └── Test Lab (temporary sandbox)</pre>
+                <p>Rendering is intentionally simple: template strings with escaping, event delegation on stable containers, and re-render of the affected view after a data change. No virtual DOM and no build tools.</p>
+              </section>
+
+              <section id="doc-data" class="doc-section">
+                <h2>7. Data dictionary</h2>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Key</th><th>Type</th><th>Purpose</th></tr></thead><tbody>
+                  <tr><td><code>version</code></td><td>number</td><td>Schema version; migration and recovery.</td></tr>
+                  <tr><td><code>prefs</code></td><td>object</td><td>Theme, preset, typography, speech rate/voice, default preset, role.</td></tr>
+                  <tr><td><code>progress[docId]</code></td><td>object</td><td><code>{percent, seconds, lastOpened, sections}</code>.</td></tr>
+                  <tr><td><code>annotations[]</code></td><td>array</td><td><code>{id, docId, blockId, start, end, text, color, note, createdAt}</code>.</td></tr>
+                  <tr><td><code>bookmarks[]</code></td><td>string[]</td><td>Bookmarked document IDs.</td></tr>
+                  <tr><td><code>vocabulary[]</code></td><td>array</td><td>Saved glossary terms with definition snapshots.</td></tr>
+                  <tr><td><code>quizResults[]</code></td><td>array</td><td><code>{docId, score, total, date}</code>.</td></tr>
+                  <tr><td><code>activity</code></td><td>object</td><td><code>YYYY-MM-DD → seconds</code> for charts.</td></tr>
+                  <tr><td><code>history[]</code></td><td>array</td><td>Recently opened document IDs and timestamps.</td></tr>
+                  <tr><td><code>customDocs[]</code>, <code>customGlossary[]</code></td><td>array</td><td>Admin-created content.</td></tr>
+                  <tr><td><code>removedDocs[]</code>, <code>removedGlossary[]</code></td><td>array</td><td>Soft-deleted content for undo and restoration.</td></tr>
+                  <tr><td><code>presetOverrides</code></td><td>object</td><td>Customised typography per preset.</td></tr>
+                  <tr><td><code>reviewChecks</code></td><td>object</td><td>Accessibility checklist state and timestamps.</td></tr>
+                  <tr><td><code>users[]</code></td><td>array</td><td>Accounts: <code>{id, name, username, password, role, active, createdAt, lastLogin}</code>. Passwords are plain text for this demo.</td></tr>
+                  <tr><td><code>session</code></td><td>object | null</td><td>Signed-in account: <code>{userId, since}</code>. Cleared on log out.</td></tr>
+                  <tr><td><code>auditLog[]</code></td><td>array</td><td>Sign-ins and management actions, capped at 200: <code>{id, at, actorId, actorName, action, target}</code>.</td></tr>
+                </tbody></table></div>
+                <p class="field-hint">Schema <code>version</code> is now <strong>4</strong> (key <code>readease.v4</code>). On load, data found under the previous key <code>readease.v3</code> is migrated through the same <code>Validation.sanitize()</code> pipeline and re-saved — existing preferences, progress and notes are kept and the two demo accounts are seeded.</p>
+              </section>
+
+              <section id="doc-decisions" class="doc-section">
+                <h2>8. Design decision log</h2>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Decision</th><th>Rationale</th><th>Trade-off</th></tr></thead><tbody>
+                  <tr><td>Warm paper palette with deep green accent</td><td>Lower glare than pure white; the accent reads as calm rather than clinical.</td><td>Requires careful contrast tokens for dim/contrast themes.</td></tr>
+                  <tr><td>Settings rail beside the text</td><td>Changes are visible immediately, supporting recognition over recall.</td><td>Rail collapses to a drawer on small screens.</td></tr>
+                  <tr><td>Reading colours as combined token sets</td><td>Guarantees legible defaults; a live contrast ratio warns on risky pairs.</td><td>Users cannot pick arbitrary colours from the reader rail.</td></tr>
+                  <tr><td>Offset-based annotations</td><td>Fast and dependency-free; marks survive typography changes.</td><td>Highlights are limited to paragraphs and quotes, not tables.</td></tr>
+                  <tr><td>Soft deletion for documents and glossary entries</td><td>Supports undo and protects against accidental loss.</td><td>Storage grows slightly until samples are restored.</td></tr>
+                  <tr><td>Honest empty states</td><td>Charts and statistics show real data only; no fabricated activity.</td><td>A fresh install looks quieter.</td></tr>
+                  <tr><td>Separate presets for dyslexia and low vision</td><td>Needs conflict: larger spacing is not the same as larger, higher-contrast text.</td><td>Two presets to explain and test.</td></tr>
+                  <tr><td>Plain-text passwords stored in localStorage</td><td>The app must run offline with no backend. A username and password form gives a realistic sign-in flow while still exercising two role levels.</td><td>Not secure storage; honestly labelled a teaching simulation and never presented as production authentication.</td></tr>
+                  <tr><td>One capability matrix (<code>CAPABILITIES</code>) plus per-view role lists</td><td>Actions and visible routes read the same role names from a single source of truth.</td><td>Adding a role means updating the matrix and the affected <code>NAV_ITEMS</code> entries.</td></tr>
+                </tbody></table></div>
+              </section>
+
+              <section id="doc-hurdles" class="doc-section">
+                <h2>9. Hurdle log</h2>
+                <h3>Technical hurdle — persistent reading engine</h3>
+                <p>Audited the need for typography, spacing, focus, speech and persisted profiles. Implemented a single preferences object applied through CSS custom properties to the reading surface, with validation and clamping on load. Annotations use text offsets so they survive typography changes; the saved scroll percentage restores position after a layout change.</p>
+                <h3>Conflict hurdle — dyslexia-friendly vs low vision</h3>
+                <p>The two needs overlap but are not identical. Dyslexia-friendly prioritises generous leading, tracking, word spacing and a short measure. Low vision prioritises a much larger size, high contrast and a wider interactive control target. ReadEase keeps separate presets and separate overrides, lets either be customised, and shows both in a comparison table. Restoring one preset does not touch the other.</p>
+                <h3>Week 12 change request — structured documents</h3>
+                <p>The block model was extended to headings, paragraphs, quotes, lists, tables and images. Tables use <code>caption</code>, <code>thead</code>, <code>th</code> and scope attributes; images require alt text. Progress is stored per document as a percentage and section IDs, so adding a table or image does not discard reading position. Annotations re-validate their quoted text before drawing.</p>
+              </section>
+
+              <section id="doc-tests" class="doc-section">
+                <h2>10. Test plan</h2>
+                <p>Manual checks cover navigation, forms, persistence, responsive widths, keyboard paths and error recovery. Automated checks live in the <a href="#/tests">Test lab</a> and run on a temporary copy of application data.</p>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Test</th><th>Expected</th></tr></thead><tbody>
+                  <tr><td>T-01</td><td>Increase font size</td><td>Value rises by one step and applies to the article.</td></tr>
+                  <tr><td>T-02</td><td>Font size upper bound</td><td>Value never exceeds 40 px.</td></tr>
+                  <tr><td>T-03</td><td>Line spacing</td><td>Value changes and clamps between 1.2 and 2.6.</td></tr>
+                  <tr><td>T-04</td><td>Dyslexia preset</td><td>Applies sans font, leading ≥ 2, and tracking.</td></tr>
+                  <tr><td>T-05</td><td>Preset restore</td><td>Customisation is removed and defaults return.</td></tr>
+                  <tr><td>T-06</td><td>Preferences persistence</td><td>Serialised preferences validate to the same values.</td></tr>
+                  <tr><td>T-07</td><td>Progress save</td><td>Percent and time are restored after reload.</td></tr>
+                  <tr><td>T-08</td><td>Create annotation</td><td>Valid range creates an annotation with text.</td></tr>
+                  <tr><td>T-09</td><td>Delete annotation</td><td>Record disappears and storage updates.</td></tr>
+                  <tr><td>T-10</td><td>Glossary search</td><td>Query returns matching terms, case-insensitive.</td></tr>
+                  <tr><td>T-11</td><td>Quiz score</td><td>Correct count and percentage are calculated.</td></tr>
+                  <tr><td>T-12</td><td>Export build</td><td>TXT/JSON builders include real records.</td></tr>
+                  <tr><td>T-13</td><td>Contrast ratio</td><td>Black on white returns 21:1.</td></tr>
+                  <tr><td>T-14</td><td>Storage validation</td><td>Invalid fields are repaired without losing valid data.</td></tr>
+                  <tr><td>T-15</td><td>Duration format</td><td>Seconds format into readable minutes/hours.</td></tr>
+                  <tr><td>T-16</td><td>Keyboard path</td><td>Tab through the reader and rail without a mouse.</td></tr>
+                  <tr><td>T-17</td><td>Reduced motion</td><td>Enabling "Reduce motion" stops transitions and smooth scrolling.</td></tr>
+                  <tr><td>T-18</td><td>Role-based navigation</td><td>A user cannot reach the admin views; an admin can.</td></tr>
+                  <tr><td>T-19</td><td>Soft delete + undo</td><td>Delete a document in Studio, then undo.</td></tr>
+                  <tr><td>T-20</td><td>Error recovery</td><td>Corrupting the stored JSON recovers without a crash.</td></tr>
+                  <tr><td>T-21</td><td>Sign-in gate</td><td>The username/password form appears on a fresh load; correct credentials open the matching role.</td></tr>
+                  <tr><td>T-22</td><td>Session persistence</td><td>A signed-in account survives a reload.</td></tr>
+                  <tr><td>T-23</td><td>Add and validate an account</td><td>Duplicate usernames and short passwords are refused; the action is audited.</td></tr>
+                  <tr><td>T-24</td><td>Admin guards</td><td>Self role-change, self deactivation and removing the last admin are refused.</td></tr>
+                  <tr><td>T-25</td><td>Log out</td><td>Confirming log out clears the session and returns to the sign-in form.</td></tr>
+                </tbody></table></div>
+                <p class="field-hint">Automated results are produced at runtime by the Test lab. Only executed results are displayed; no pass count is hard-coded.</p>
+              </section>
+
+              <section id="doc-trace" class="doc-section">
+                <h2>11. Requirements traceability</h2>
+                <p>Each functional requirement maps to the view that delivers it, the code module that implements it, and the test or manual check that verifies it. Automated test names refer to the runtime checks in the Test lab.</p>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Req</th><th>View</th><th>Module</th><th>Verification</th></tr></thead><tbody>
+                  <tr><td>FR-01</td><td>Library</td><td><code>Library</code></td><td>Manual (search, filter, sort) + “library contains … texts”</td></tr>
+                  <tr><td>FR-02</td><td>Content studio</td><td><code>Studio</code></td><td>Manual (create, edit, soft delete, undo)</td></tr>
+                  <tr><td>FR-03</td><td>Reader</td><td><code>Preferences</code></td><td>“Typography values are clamped…”, T-01–T-03</td></tr>
+                  <tr><td>FR-04</td><td>Reader</td><td><code>Preferences</code></td><td>“All three presets apply…”, “Custom changes clamp…”, T-04–T-05</td></tr>
+                  <tr><td>FR-05</td><td>Reader, Notes</td><td><code>Annotations</code></td><td>“A highlight stores exact offsets…”, T-08–T-09</td></tr>
+                  <tr><td>FR-06</td><td>Glossary</td><td><code>Glossary</code></td><td>“Glossary has at least fifty unique terms…”, T-10</td></tr>
+                  <tr><td>FR-07</td><td>Progress</td><td><code>Progress</code></td><td>“Opening a document updates last-opened…”, T-07</td></tr>
+                  <tr><td>FR-08</td><td>Reader</td><td><code>Speech</code></td><td>Manual (play, pause, resume, stop, rate, voice)</td></tr>
+                  <tr><td>FR-09</td><td>Knowledge check</td><td><code>Quiz</code></td><td>“Scoring counts only answers that match…”, T-11</td></tr>
+                  <tr><td>FR-10</td><td>Export centre</td><td><code>Export</code></td><td>“Export builders include saved notes…”, T-12</td></tr>
+                  <tr><td>FR-11</td><td>All</td><td><code>Storage</code></td><td>“Saved data is repaired…” + “A JSON round-trip preserves…”, T-06, T-14</td></tr>
+                  <tr><td>FR-12</td><td>Sign-in gate, all</td><td><code>Auth</code>, <code>Nav</code></td><td>“The capability matrix separates users from admins”, “Passwords are checked...”, “Route visibility follows...”, manual (switch account restricts and restores views)</td></tr>
+                  <tr><td>FR-13</td><td>Admin, Users</td><td><code>Admin</code></td><td>“Admins can add an account...”, “Account deletion is confirmed...”, manual (overview counts, audit log)</td></tr>
+                  <tr><td>NFR-a11y</td><td>All</td><td><code>Accessibility review</code></td><td>Manual checklist + Lighthouse audit (section 12)</td></tr>
+                  <tr><td>NFR-offline</td><td>All</td><td>—</td><td>Open <code>index.html</code> with the network disconnected</td></tr>
+                </tbody></table></div>
+              </section>
+
+              <section id="doc-a11y" class="doc-section">
+                <h2>12. Accessibility audit checklist</h2>
+                <ul class="checklist checklist--static">
+                  <li>Semantic landmarks: header, nav, main, aside, footer.</li>
+                  <li>One h1 per view, ordered headings, descriptive page title.</li>
+                  <li>Skip link to main content; visible 3 px focus ring on every control.</li>
+                  <li>Keyboard path for navigation, reading controls, highlights and dialogs.</li>
+                  <li>Form labels tied to inputs; inline errors announced with <code>role="alert"</code>.</li>
+                  <li>Colour not used alone: contrast checks include text labels and badges.</li>
+                  <li>Charts have text summaries and optional data tables.</li>
+                  <li>Images carry meaningful alt text; decorative SVG is hidden.</li>
+                  <li>Motion respects <code>prefers-reduced-motion</code> and the in-app toggle.</li>
+                  <li>Touch targets are at least 44 px on mobile; text is resizable.</li>
+                  <li>Dialogs use native <code>&lt;dialog&gt;</code> for focus containment and Escape.</li>
+                  <li>Reader allows 40 px text, 90-character measure and high-contrast themes.</li>
+                </ul>
+                <p class="field-hint">Status: implemented items above are covered by manual checks. Automated WCAG conformance is not claimed.</p>
+              </section>
+
+              <section id="doc-usability" class="doc-section">
+                <h2>13. Usability evaluation plan</h2>
+                <p><strong>Not yet conducted.</strong> The protocol below is prepared for five participants; no observations, SUS scores or quotes are invented.</p>
+                <h3>Eight tasks</h3>
+                <ol class="docs-list">
+                  <li>Find a document about memory using search or filters.</li>
+                  <li>Open it and resume from the saved position.</li>
+                  <li>Increase font size and line spacing without losing your place.</li>
+                  <li>Switch to the dyslexia-friendly preset, then to low vision.</li>
+                  <li>Highlight a sentence and add a note.</li>
+                  <li>Bookmark a document and find it on the dashboard.</li>
+                  <li>Complete a knowledge check and read the explanation for a wrong answer.</li>
+                  <li>Restore reading settings to their defaults.</li>
+                </ol>
+                <h3>Procedure</h3>
+                <ol class="docs-list">
+                  <li>Welcome, consent, and permission to record screen and audio.</li>
+                  <li>Think-aloud practice task with a non-study page.</li>
+                  <li>Run the eight tasks; record completion, time, errors and assistance.</li>
+                  <li>Ask three open questions about comfort, confusion and trust.</li>
+                  <li>Administer the ten-item SUS questionnaire (below).</li>
+                  <li>Debrief and thank the participant; store notes without names.</li>
+                </ol>
+                <h3>SUS questionnaire</h3>
+                <ol class="sus-list">
+                  <li>I think that I would like to use this system frequently.</li>
+                  <li>I found the system unnecessarily complex.</li>
+                  <li>I thought the system was easy to use.</li>
+                  <li>I think that I would need the support of a technical person to use this system.</li>
+                  <li>I found the various functions in this system were well integrated.</li>
+                  <li>I thought there was too much inconsistency in this system.</li>
+                  <li>I would imagine that most people would learn to use this system very quickly.</li>
+                  <li>I found the system very cumbersome to use.</li>
+                  <li>I felt very confident using the system.</li>
+                  <li>I needed to learn a lot of things before I could get going with this system.</li>
+                </ol>
+                <p class="field-hint">Scoring: 5-point scale, odd items score response − 1, even items score 5 − response; sum × 2.5. Results table intentionally blank until real sessions occur.</p>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Participant</th><th>Tasks completed</th><th>Critical errors</th><th>SUS score</th><th>Notes</th></tr></thead><tbody>
+                  <tr><td>P1</td><td>—</td><td>—</td><td>—</td><td>Not conducted</td></tr>
+                  <tr><td>P2</td><td>—</td><td>—</td><td>—</td><td>Not conducted</td></tr>
+                  <tr><td>P3</td><td>—</td><td>—</td><td>—</td><td>Not conducted</td></tr>
+                  <tr><td>P4</td><td>—</td><td>—</td><td>—</td><td>Not conducted</td></tr>
+                  <tr><td>P5</td><td>—</td><td>—</td><td>—</td><td>Not conducted</td></tr>
+                </tbody></table></div>
+              </section>
+
+              <section id="doc-viva" class="doc-section">
+                <h2>14. Viva guide: the functions to know</h2>
+                <dl class="viva-list">
+                  <dt>Storage.load() / Storage.save()</dt><dd>Reads the versioned JSON key, repairs invalid fields through <code>Validation.sanitize()</code>, and writes with quota handling. A backup key preserves the previous snapshot, and a missing current key triggers a one-time migration from the legacy <code>readease.v3</code> key.</dd>
+                  <dt>Auth.signIn(username, password)</dt><dd>Matches a stored username, checks the plain-text password, stores a session in the snapshot, sets the viewing role, records the sign-in in the audit log, hides the gate and routes to the admin overview or the dashboard. Returns <code>{ok, message|user}</code>.</dd>
+                  <dt>Auth.can(capability)</dt><dd>Looks a capability up in the <code>CAPABILITIES</code> matrix and checks it against the signed-in role. Action code calls this through <code>Auth.require()</code> before making a change.</dd>
+                  <dt>Nav.canView(view)</dt><dd>Reads the per-view <code>roles</code> list on <code>NAV_ITEMS</code> and compares it with the current role from <code>Auth.role()</code>, so hidden routes cannot be reached directly.</dd>
+                  <dt>Admin.addUser() … Admin.confirmDelete()</dt><dd>The admin actions: validate and create an account (with a password), change a role, reset a password, toggle active state, and delete behind a confirmation. Self-management and last-admin guards are enforced, and every change is written to the audit log.</dd>
+                  <dt>Preferences.apply()</dt><dd>Copies the active typography into CSS custom properties on the reading surface, toggles colour/font data attributes and updates the control labels.</dd>
+                  <dt>Preferences.selectPreset(name)</dt><dd>Loads a preset, merges a saved override if one exists, applies it, saves it, and marks the rail as modified or default.</dd>
+                  <dt>Library.render()</dt><dd>Filters and sorts the in-memory document list, builds accessible cards with progress bars, and wires actions through delegated clicks.</dd>
+                  <dt>Reading.open(docId)</dt><dd>Finds the document, records history, renders blocks, draws saved annotations and glossary links, then restores scroll position.</dd>
+                  <dt>Reading.renderBlock()</dt><dd>Escapes text and renders headings, paragraphs, quotes, lists, tables and images with captions and alt text.</dd>
+                  <dt>Annotations.createFromSelection()</dt><dd>Converts a DOM selection into character offsets relative to one block, validates the range and overlap, and stores an annotation.</dd>
+                  <dt>Progress.recordScroll()</dt><dd>Calculates the scroll ratio, updates the progress bar, marks passed headings as complete and saves a debounced snapshot.</dd>
+                  <dt>Quiz.submit()</dt><dd>Validates an answer, compares it to the correct index, updates feedback and the running score, and saves the result at the end.</dd>
+                  <dt>Speech.playFromViewport()</dt><dd>Finds the first visible block, queues utterances, highlights the spoken block and handles unsupported browsers.</dd>
+                  <dt>Charts.drawActivity()</dt><dd>Scales real minute data to a device-pixel-ratio canvas, draws axes and bars, and fills the matching data table.</dd>
+                  <dt>Tests.run()</dt><dd>Runs assertions against a temporary state copy, restores the real data, and reports the actual passed/failed counts.</dd>
+                </dl>
+                <p><strong>How to modify safely:</strong> change content arrays at the top of <code>script.js</code>; adjust design tokens at the top of <code>style.css</code>; add a navigation entry in <code>NAV_ITEMS</code> plus a matching view section. New capabilities belong in the <code>CAPABILITIES</code> matrix, and new roles must be added there and to the affected <code>NAV_ITEMS</code> entries. Keep storage keys versioned and never remove the validation step.</p>
+              </section>
+
+              <section id="doc-shortcuts" class="doc-section">
+                <h2>15. Keyboard shortcuts</h2>
+                <p>Every view can be reached and operated without a mouse. The same list appears when you press <kbd>?</kbd> in the app.</p>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+                  <tr><td><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd></td><td>Jump to a visible section in sidebar order.</td></tr>
+                  <tr><td><kbd>Alt</kbd> + <kbd>L</kbd></td><td>Open the Library.</td></tr>
+                  <tr><td><kbd>Alt</kbd> + <kbd>F</kbd></td><td>Toggle focus mode inside the reader.</td></tr>
+                  <tr><td><kbd>Alt</kbd> + <kbd>A</kbd></td><td>Annotate the currently selected text.</td></tr>
+                  <tr><td><kbd>Alt</kbd> + <kbd>R</kbd></td><td>Start, pause or resume read-aloud.</td></tr>
+                  <tr><td><kbd>?</kbd></td><td>Open the help panel.</td></tr>
+                  <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Move focus; every control shows a 3 px focus ring.</td></tr>
+                  <tr><td><kbd>Esc</kbd></td><td>Close menus, focus mode and dialogs.</td></tr>
+                </tbody></table></div>
+                <p class="field-hint">Shortcuts are ignored while typing in a text field or editor.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ TEST LAB ============ -->
+        <section class="view" id="view-tests" data-view="tests" aria-labelledby="testsHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="testsHeading">Test lab</h2>
+              <p class="section-sub">Automated checks for the reading engine, storage, annotations, quiz, exports and password authentication.</p>
+            </div>
+            <button class="btn btn--primary btn--sm" id="runTestsBtn" type="button">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"></use></svg>
+              Run all tests
+            </button>
+          </div>
+          <p class="notice notice--info">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>Tests run against a temporary copy of the application state. Your real data is restored immediately afterwards.</span>
+          </p>
+          <div class="test-summary" id="testSummary" aria-live="polite">
+            <div class="test-stat"><span class="test-stat__value" id="testPassed">—</span><span class="test-stat__label">Passed</span></div>
+            <div class="test-stat test-stat--fail"><span class="test-stat__value" id="testFailed">—</span><span class="test-stat__label">Failed</span></div>
+            <div class="test-stat"><span class="test-stat__value" id="testTotal">—</span><span class="test-stat__label">Total</span></div>
+          </div>
+          <div class="card">
+            <ul class="test-list" id="testList">
+              <li class="test-placeholder">No tests have run yet. Select “Run all tests” to execute the suite.</li>
+            </ul>
+          </div>
+          <section class="card">
+            <h3>What is covered</h3>
+            <ul class="docs-list">
+              <li>Typography steps and clamping, preset application and restore.</li>
+              <li>Preference persistence and storage validation/recovery.</li>
+              <li>Progress saving, annotation creation/deletion and glossary search.</li>
+              <li>Quiz scoring, export builders, contrast maths and duration formatting.</li>
+              <li>Password sign-in: capability matrix, session validation, admin recovery, route visibility, account creation, guarded management and audited deletion.</li>
+            </ul>
+            <p class="field-hint">These are functional unit-style tests, not a replacement for the manual accessibility and usability checks described in the documentation.</p>
+          </section>
+        </section>
+
+        <!-- ============ ADMIN OVERVIEW ============ -->
+        <section class="view" id="view-admin" data-view="admin" aria-labelledby="adminHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="adminHeading">Admin overview</h2>
+              <p class="section-sub">Real counts from this browser. No analytics are invented or sent anywhere.</p>
+            </div>
+            <div class="section-actions">
+              <a class="btn btn--quiet btn--sm" href="#/users">Manage users</a>
+              <a class="btn btn--primary btn--sm" href="#/studio">Open content studio</a>
+            </div>
+          </div>
+
+          <p class="notice notice--info">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span>This is a front-end simulation. Roles and permissions are enforced in the interface only, so they are not a security boundary.</span>
+          </p>
+
+          <div class="stats-grid" aria-label="Workspace counts">
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--teal" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></span>
+              <p class="stat-label">Active accounts</p>
+              <p class="stat-value" id="adminUsersValue">—</p>
+              <p class="stat-note" id="adminUsersNote">—</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--amber" aria-hidden="true"><svg class="icon"><use href="#i-library"></use></svg></span>
+              <p class="stat-label">Documents</p>
+              <p class="stat-value" id="adminDocsValue">—</p>
+              <p class="stat-note" id="adminDocsNote">—</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-note"></use></svg></span>
+              <p class="stat-label">Annotations</p>
+              <p class="stat-value" id="adminAnnotationsValue">—</p>
+              <p class="stat-note" id="adminAnnotationsNote">—</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--plum" aria-hidden="true"><svg class="icon"><use href="#i-quiz"></use></svg></span>
+              <p class="stat-label">Quiz attempts</p>
+              <p class="stat-value" id="adminQuizValue">—</p>
+              <p class="stat-note" id="adminQuizNote">—</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card" aria-labelledby="adminRolesHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="adminRolesHeading">Accounts by role</h3>
+                  <p class="card-sub">Accounts saved in this browser</p>
+                </div>
+                <a class="text-link" href="#/users">Manage</a>
+              </div>
+              <ul class="role-distribution" id="adminRoleList"></ul>
+            </section>
+
+            <section class="card" aria-labelledby="adminQuickHeading">
+              <h3 class="card-title" id="adminQuickHeading">Quick actions</h3>
+              <p class="card-sub">Every action here needs an admin account.</p>
+              <div class="stack-actions">
+                <a class="btn btn--quiet btn--sm" href="#/users">Add or edit an account</a>
+                <a class="btn btn--quiet btn--sm" href="#/studio">Manage documents and questions</a>
+                <a class="btn btn--quiet btn--sm" href="#/accessibility">Run the accessibility review</a>
+                <a class="btn btn--quiet btn--sm" href="#/settings">Storage, backup and reset</a>
+              </div>
+              <dl class="detail-list admin-meta">
+                <div><dt>Signed in as</dt><dd id="adminSessionValue">—</dd></div>
+                <div><dt>Stored locally</dt><dd id="adminStorageValue">—</dd></div>
+              </dl>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="adminAuditHeading">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title" id="adminAuditHeading">Recent admin activity</h3>
+                <p class="card-sub">Sign-ins and management actions, newest first</p>
+              </div>
+              <a class="text-link" href="#/users">Full log</a>
+            </div>
+            <ul class="audit-list" id="adminAuditList"></ul>
+          </section>
+        </section>
+
+        <!-- ============ USER MANAGEMENT ============ -->
+        <section class="view" id="view-users" data-view="users" aria-labelledby="usersHeading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="usersHeading">User management</h2>
+              <p class="section-sub">Create accounts, change roles and control who can sign in.</p>
+            </div>
+            <span class="chip chip--accent">Admin only</span>
+          </div>
+
+          <p class="notice notice--info">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>These accounts exist only in this browser. They simulate sign-in for the demonstration and are not a secure authentication system.</span>
+          </p>
+
+          <section class="card" aria-labelledby="userTableHeading">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title" id="userTableHeading">Accounts</h3>
+                <p class="card-sub" id="usersSummary">—</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">User accounts, roles and status</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Last sign-in</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+            <p class="field-hint">You cannot change your own role, deactivate yourself, or remove the last active admin.</p>
+          </section>
+
+          <div class="admin-grid">
+            <section class="card" aria-labelledby="addUserHeading">
+              <h3 class="card-title" id="addUserHeading">Add an account</h3>
+              <p class="card-sub">Names, usernames and passwords are stored only in this browser.</p>
+              <form id="addUserForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="newUserName">Full name</label>
+                    <input class="input" id="newUserName" type="text" maxlength="60" autocomplete="off" required>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="newUserUsername">Username</label>
+                    <input class="input" id="newUserUsername" type="text" maxlength="30" autocomplete="off" required>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="newUserPassword">Password</label>
+                    <input class="input" id="newUserPassword" type="text" maxlength="60" minlength="4" autocomplete="off" required>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="newUserRole">Role</label>
+                    <div class="select-wrap">
+                      <select class="select" id="newUserRole">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-hint">This prototype stores passwords as plain text in localStorage. It is not secure storage.</p>
+                <p class="form-error" id="addUserError" role="alert" hidden></p>
+                <div class="dialog-actions">
+                  <button class="btn btn--primary" type="submit">Add account</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="auditHeading">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" id="auditHeading">Audit log</h3>
+                  <p class="card-sub">Newest first, capped at 200 entries</p>
+                </div>
+                <button class="btn btn--quiet btn--sm" id="clearAuditBtn" type="button">Clear log</button>
+              </div>
+              <ul class="audit-list" id="auditList"></ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ SHARED POPOVERS / DIALOGS ============ -->
+  <div class="glossary-pop" id="glossaryPopover" role="dialog" aria-modal="false" aria-labelledby="glossPopTitle" hidden>
+    <div class="glossary-pop__head">
+      <div>
+        <p class="eyebrow" id="glossPopCategory">Glossary</p>
+        <h2 id="glossPopTitle">Term</h2>
+      </div>
+      <button class="icon-btn icon-btn--sm" id="glossCloseBtn" type="button" aria-label="Close definition">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <p class="glossary-pop__def" id="glossPopDef"></p>
+    <p class="glossary-pop__example" id="glossPopExample"></p>
+    <div class="glossary-pop__actions">
+      <button class="btn btn--primary btn--sm" id="glossSaveBtn" type="button">Save to vocabulary</button>
+      <a class="btn btn--quiet btn--sm" href="#/glossary" id="glossAllLink">Open glossary</a>
+    </div>
+  </div>
+
+  <div class="selection-bar" id="selectionBar" role="toolbar" aria-label="Highlight selection" hidden>
+    <span class="selection-bar__label">Highlight</span>
+    <button class="dot dot--yellow" type="button" data-color="yellow" aria-label="Highlight yellow"></button>
+    <button class="dot dot--green" type="button" data-color="green" aria-label="Highlight green"></button>
+    <button class="dot dot--blue" type="button" data-color="blue" aria-label="Highlight blue"></button>
+    <button class="dot dot--pink" type="button" data-color="pink" aria-label="Highlight pink"></button>
+    <span class="selection-bar__divider" aria-hidden="true"></span>
+    <button class="btn btn--quiet btn--xs" id="selectionNoteBtn" type="button">Add note…</button>
+    <button class="icon-btn icon-btn--sm" id="selectionCloseBtn" type="button" aria-label="Close highlight menu">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <dialog class="dialog" id="noteDialog" aria-labelledby="noteDialogTitle">
+    <form method="dialog" class="dialog-form" id="noteForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="noteDialogTitle">Add annotation</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close-dialog="noteDialog" aria-label="Close dialog">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="dialog-sub">Your note is stored separately from the document text.</p>
+      <blockquote class="quoted-selection" id="noteQuote"></blockquote>
+      <fieldset class="field">
+        <legend class="field-label">Highlight colour</legend>
+        <div class="color-choices" id="noteColors" role="radiogroup" aria-label="Highlight colour">
+          <label class="color-choice"><input type="radio" name="noteColor" value="yellow" checked><span>Yellow</span></label>
+          <label class="color-choice"><input type="radio" name="noteColor" value="green"><span>Green</span></label>
+          <label class="color-choice"><input type="radio" name="noteColor" value="blue"><span>Blue</span></label>
+          <label class="color-choice"><input type="radio" name="noteColor" value="pink"><span>Pink</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="field-label" for="noteText">Your note <span class="field-hint">(optional, 500 characters)</span></label>
+        <textarea class="textarea" id="noteText" rows="4" maxlength="500" placeholder="Why does this matter? Add a thought, question or example."></textarea>
+      </div>
+      <p class="form-error" id="noteError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn--quiet" type="button" data-close-dialog="noteDialog">Cancel</button>
+        <button class="btn btn--primary" type="submit" id="noteSaveBtn">Save annotation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="passwordDialog" aria-labelledby="passwordTitle">
+    <form method="dialog" class="dialog-form" id="passwordForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="passwordTitle">Reset password</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close-dialog="passwordDialog" aria-label="Close dialog">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="dialog-sub" id="passwordSub">Set a new password for this account.</p>
+      <input type="hidden" id="passwordUserId">
+      <div class="field">
+        <label class="field-label" for="passwordInput">New password</label>
+        <input class="input" id="passwordInput" type="text" minlength="4" maxlength="60" autocomplete="off" required>
+        <p class="field-hint">At least four characters. Stored as plain text for this demo.</p>
+      </div>
+      <p class="form-error" id="passwordError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn--quiet" type="button" data-close-dialog="passwordDialog">Cancel</button>
+        <button class="btn btn--primary" type="submit">Save password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="confirmTitle">Are you sure?</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close-dialog="confirmDialog" aria-label="Close dialog">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="dialog-sub" id="confirmMessage"></p>
+      <p class="form-error" id="confirmError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn--quiet" type="button" data-close-dialog="confirmDialog">Cancel</button>
+        <button class="btn btn--danger" type="button" id="confirmAction">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="helpDialog" aria-labelledby="helpTitle">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="helpTitle">Keyboard shortcuts &amp; help</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close-dialog="helpDialog" aria-label="Close dialog">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="shortcut-grid">
+        <div><kbd>Alt</kbd> + <kbd>1</kbd> – <kbd>9</kbd><span>Jump to a visible section</span></div>
+        <div><kbd>Alt</kbd> + <kbd>L</kbd><span>Library</span></div>
+        <div><kbd>Alt</kbd> + <kbd>F</kbd><span>Toggle focus mode in the reader</span></div>
+        <div><kbd>Alt</kbd> + <kbd>A</kbd><span>Annotate the selected text</span></div>
+        <div><kbd>Alt</kbd> + <kbd>R</kbd><span>Read aloud / pause in the reader</span></div>
+        <div><kbd>?</kbd><span>Open this help panel</span></div>
+        <div><kbd>Esc</kbd><span>Close menus, focus mode and dialogs</span></div>
+      </div>
+      <div class="dialog-note">
+        <strong>Tips for a smooth demo</strong>
+        <p>Sign in with your username and password, then switch account or log out from the sidebar. Highlight text with the mouse or keyboard, then use the highlight bar. All progress is saved automatically in this browser.</p>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn--primary" type="button" data-close-dialog="helpDialog">Got it</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="docDetailsDialog" aria-labelledby="detailsTitle">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="detailsTitle">Document details</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close-dialog="docDetailsDialog" aria-label="Close dialog">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div id="docDetailsBody"></div>
+      <div class="dialog-actions">
+        <button class="btn btn--quiet" type="button" id="detailsResetBtn">Reset this document's progress</button>
+        <button class="btn btn--primary" type="button" data-close-dialog="docDetailsDialog">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="liveRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">ReadEase needs JavaScript enabled to run. Please enable JavaScript in your browser settings and reload this page.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

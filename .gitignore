@@ -1,0 +1,23 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Python cache (if Python tools are added later)
+__pycache__/
+*.py[cod]
+
+# Node dependencies/build output (if tooling is added later)
+node_modules/
+dist/
+build/
